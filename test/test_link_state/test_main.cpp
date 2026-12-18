@@ -59,24 +59,24 @@ static void test_retry_survives_a_millis_rollover() {
 }
 
 static void test_coming_online_adopts_the_plain_reading() {
-  TEST_ASSERT_EQUAL_UINT8(4, nextBand(0, -50));
-  TEST_ASSERT_EQUAL_UINT8(3, nextBand(0, -60));
+  TEST_ASSERT_EQUAL_UINT8(3, nextBand(0, -50));
+  TEST_ASSERT_EQUAL_UINT8(2, nextBand(0, -60));
   TEST_ASSERT_EQUAL_UINT8(1, nextBand(0, -85));
 }
 
 static void test_band_hovers_at_an_edge() {
-  // -64 clears the -65 floor but not the -61 entry gate.
-  TEST_ASSERT_EQUAL_UINT8(2, nextBand(2, -64));
-  TEST_ASSERT_EQUAL_UINT8(3, nextBand(2, -61));
+  // -52 clears the -55 floor but not the -51 entry gate.
+  TEST_ASSERT_EQUAL_UINT8(2, nextBand(2, -52));
+  TEST_ASSERT_EQUAL_UINT8(3, nextBand(2, -51));
   // Losing the old floor steps down the same sample.
-  TEST_ASSERT_EQUAL_UINT8(2, nextBand(3, -66));
-  TEST_ASSERT_EQUAL_UINT8(3, nextBand(3, -65));
+  TEST_ASSERT_EQUAL_UINT8(2, nextBand(3, -56));
+  TEST_ASSERT_EQUAL_UINT8(3, nextBand(3, -55));
 }
 
 static void test_band_drops_straight_down() {
-  TEST_ASSERT_EQUAL_UINT8(1, nextBand(4, -85));
-  TEST_ASSERT_EQUAL_UINT8(1, nextBand(4, -80));
-  TEST_ASSERT_EQUAL_UINT8(2, nextBand(3, -70));
+  TEST_ASSERT_EQUAL_UINT8(1, nextBand(3, -85));
+  TEST_ASSERT_EQUAL_UINT8(1, nextBand(3, -80));
+  TEST_ASSERT_EQUAL_UINT8(2, nextBand(3, -60));
 }
 
 int main(int, char**) {

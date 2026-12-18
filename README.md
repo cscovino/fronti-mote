@@ -81,11 +81,11 @@ The credentials are compiled into flash as plain text. Use a dedicated network:
 anyone with the board and a USB cable can read the flash and recover them.
 
 The LED is a binary lamp and the e-paper corner carries the graded
-signal (a 4-bar ladder, darker bars = stronger RSSI):
+signal (a 3-bar ladder, more bars = stronger RSSI):
 
 | Link | LED | Ladder |
 | --- | --- | --- |
-| connected | solid on | 1-4 bars by RSSI |
+| connected | solid on | 1-3 bars by RSSI |
 | connecting | off | empty |
 | offline, wrong password, or no credentials | off | empty |
 
@@ -155,12 +155,13 @@ a face it already shows, so a spin costs one update.
 
 ## Drawing the face
 
-Adafruit_GFX, which `GxEPD2_BW` derives from, has no polygon primitive, so
-`include/polygon.h` walks the scanline spans of a simple polygon and
-`src/display.cpp` fills them solid or stippled: the half-covered pixels read as
-the pale fur of a spectacled bear's muzzle and ear insides. `mirror()` copies a
-hand-drawn left half to the right, `furRing()` samples an ellipse at one or two
-radii. The head, ears, spectacles and nose are point tables in `drawFace()`.
+Each face is a stored 1-bit picture, not runtime geometry: `art/bear-<face>.png`
+is thresholded to XBM by `scripts/export_frames.sh`, which writes the byte
+arrays into the generated `src/frames.h`, and `drawFace()` blits one frame with
+`drawXBitmap()`. Art iteration is therefore a PNG edit plus `bash
+scripts/export_frames.sh` and a reflash; the script rejects a PNG that is not
+200×200 or that puts ink in the ladder box. ImageMagick is only needed for that
+step, never to build.
 
 ## E-paper display
 
@@ -185,7 +186,7 @@ free to use it.
 A face change redraws the whole panel, so it uses the flashing full
 refresh: a few seconds of black and white. The signal ladder in the
 top-right corner instead rides the SSD1681 fast-partial waveform: about
-0.4 s, only its 40×24 px box visibly changes, no screen-wide flash. At
+0.4 s, only its 24×16 px box visibly changes, no screen-wide flash. At
 most 500 ladder updates run without a full refresh, which clears ghosting
 (the margin proven by `tools/partial_spike`). `include/refresh_gate.h`
 still holds the minimum 2 s gap and skips updates where neither face nor
@@ -255,6 +256,8 @@ the first `pio run`. If they ever go missing:
 - `src/mqtt_link.cpp` — MQTT client, command payloads and state
 - `src/console.cpp` — serial console and heartbeat
 - `src/display.cpp` — e-paper init, face drawing, background refresh task
+- `src/frames.h` — generated face bitmaps from `art/`, rebuilt by
+  `scripts/export_frames.sh`
 - `include/expressions.h` — face order, names and notes, shared with the tests
 - `include/display.h` — display start and face queue
 - `include/pal.h` — pal hardware API
