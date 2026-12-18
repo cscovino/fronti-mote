@@ -2,16 +2,16 @@
 
 ## 1. Export pipeline
 
-- [ ] 1.1 Create `art/` and `scripts/export_frames.sh`: threshold each
+- [x] 1.1 Create `art/` and `scripts/export_frames.sh`: threshold each
   `art/bear-<face>.png` (1-bit 200x200) to XBM via ImageMagick `convert`,
   extract the byte arrays, and write `src/frames.h` with one frame per
   `Expression` in enum order; verify by generating from placeholders and
   inspecting the header sizes (5000 bytes/frame).
-- [ ] 1.2 Make the script reject bad inputs: wrong pixel dimensions, and
+- [x] 1.2 Make the script reject bad inputs: wrong pixel dimensions, and
   any ink inside the new ladder box (x 176-199, y 8-23); verify with a
   deliberately bad test PNG for each case (non-zero exit, no header
   written).
-- [ ] 1.3 Add the plumbing-check pattern from design.md decision 6: a
+- [x] 1.3 Add the plumbing-check pattern from design.md decision 6: a
   tiny black-diagonal PNG run through the real script and committed as
   the initial placeholder frames; verify the generated header compiles
   (`pio run`).
@@ -33,11 +33,11 @@
   with 3 bars of rising height (band 0 = empty box), keeping x/w
   8-aligned; verify on hardware that a band-only change still updates
   just the box with no screen flash.
-- [ ] 3.2 Collapse bands 1-4 to 1-3: drop the -72 dBm floor from
+- [x] 3.2 Collapse bands 1-4 to 1-3: drop the -72 dBm floor from
   `kBandFloorDbm` in `include/link_state.h` and update
   `test/test_link_state` expectations to the new table; verify
   `pio test -e native` passes.
-- [ ] 3.3 Update stale band-range comments (`displayShow`, `PanelRequest`
+- [x] 3.3 Update stale band-range comments (`displayShow`, `PanelRequest`
   docs) to 0-3; verify `pio run` builds and `grep` finds no remaining
   "band 4" wording in `src/` and `include/`.
 
