@@ -18,18 +18,18 @@
 
 ## 2. Bitmap rendering
 
-- [ ] 2.1 Replace `drawFace`'s vector composition in `src/display.cpp`
+- [x] 2.1 Replace `drawFace`'s vector composition in `src/display.cpp`
   with a `drawXBitmap` blit of `frames[face]`, then delete the now-unused
   eye/mouth/markings/ear/fur/polygon code; verify the diagonal placeholder
   shows on hardware with the correct orientation (no mirroring).
-- [ ] 2.2 Keep the refresh semantics identical around the new blit (full
+- [x] 2.2 Keep the refresh semantics identical around the new blit (full
   refresh on face change, ladder partial path, gate, ghost count); verify
   by cycling all four faces over the encoder/console/MQTT on hardware and
   seeing one flashing full refresh per settled change.
 
 ## 3. Three-bar ladder and bands
 
-- [ ] 3.1 Shrink `kLadder*` to 24x16 at (176,8) and redraw `drawLadder`
+- [x] 3.1 Shrink `kLadder*` to 24x16 at (176,8) and redraw `drawLadder`
   with 3 bars of rising height (band 0 = empty box), keeping x/w
   8-aligned; verify on hardware that a band-only change still updates
   just the box with no screen flash.
@@ -43,7 +43,7 @@
 
 ## 4. Integration check
 
-- [ ] 4.1 On hardware: watch a face change and a ladder change land
+- [x] 4.1 On hardware: watch a face change and a ladder change land
   within the 2 s gate, band 3 fills all bars, band 0 empties the box, and
   after many ladder-only updates the periodic full refresh clears
   ghosting as before.
