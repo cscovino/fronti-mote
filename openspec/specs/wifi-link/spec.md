@@ -43,7 +43,7 @@ the graded link picture.
 - **THEN** the LED is off
 
 ### Requirement: RSSI signal bands
-While online the pal SHALL map link RSSI to bands 1-4 at -55/-65/-72/-80
+While online the pal SHALL map link RSSI to bands 1-3 at -55/-65/-80
 dBm thresholds, resampled about every 15 s, with about 4 dB hysteresis so
 a reading near a threshold does not ping-pong; no link SHALL be band 0.
 Band and link changes SHALL be reported to the panel's signal ladder.
